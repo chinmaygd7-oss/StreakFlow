@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # StreakFlow Web
 
 **Your tasks. Your streaks. Your progress.**
@@ -143,3 +144,6 @@ StreakFlow calls these **notifications**, never guaranteed alarms:
 ## No Hardcoded Users or Fake Auth
 
 StreakFlow never displays OTP codes on screen, never logs codes, and never falls back to simulated authentication. If Supabase environment variables are missing, the authentication pages show a clear setup notice instead of mocking accounts.
+=======
+# to-do-list
+>>>>>>> 8f477bfd2fc97f754da1ae755a68d40d39d80f37
