@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sf-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#3730A3" />
+    </linearGradient>
+    <linearGradient id="sf-flame" x1="44" y1="12" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDBA74" />
+      <stop offset="55%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#sf-bg)" />
+  <!-- Checklist lines -->
+  <path d="M16 24.5L19.5 28L26.5 20.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <line x1="16" y1="36" x2="29" y2="36" stroke="#C7D2FE" stroke-width="3.2" stroke-linecap="round" />
+  <line x1="16" y1="45" x2="26" y2="45" stroke="#C7D2FE" stroke-width="3.2" stroke-linecap="round" />
+  <!-- Flame integrated on the right -->
+  <path
+    d="M41.5 14C41.5 14 49.5 22.2 49.5 31C49.5 38.2 44.6 44 38.5 44C32.4 44 28.5 39.2 28.5 33.4C28.5 28.4 32 25.1 33.4 23.6C33.1 26.8 34.8 29.2 36.8 29.2C36.8 24.4 38.8 18.8 41.5 14Z"
+    fill="url(#sf-flame)"
+  />
+  <path
+    d="M39.5 29.5C39.5 29.5 43.2 33 43.2 36.8C43.2 39.5 41.2 41.6 38.6 41.6C36 41.6 34.2 39.6 34.2 37.2C34.2 34.7 36.5 32.8 39.5 29.5Z"
+    fill="#FEF3C7"
+  />
+</svg>

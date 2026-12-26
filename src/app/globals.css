@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-bg: var(--sf-bg);
+  --color-card: var(--sf-card);
+  --color-card-hover: var(--sf-card-hover);
+  --color-surface: var(--sf-surface);
+  --color-fg: var(--sf-text);
+  --color-muted: var(--sf-muted);
+  --color-border: var(--sf-border);
+  --color-accent: var(--sf-accent);
+  --color-accent-fg: var(--sf-accent-fg);
+  --color-accent-soft: var(--sf-accent-soft);
+  --color-streak: var(--sf-streak);
+  --color-streak-soft: var(--sf-streak-soft);
+  --color-danger: var(--sf-danger);
+  --color-danger-soft: var(--sf-danger-soft);
+  --color-success: var(--sf-success);
+  --color-success-soft: var(--sf-success-soft);
+}
+
+/* Color scheme driven by <meta name="color-scheme"> — never hardcoded to light or dark */
+:root {
+  color-scheme: light dark;
+
+  --sf-bg: #FAFAFC;
+  --sf-card: #F1EEFF;
+  --sf-card-hover: #E8E3FF;
+  --sf-surface: #FFFFFF;
+  --sf-text: #1B1B1F;
+  --sf-muted: #52525E;
+  --sf-border: rgba(79, 70, 229, 0.14);
+  --sf-accent: #4F46E5;
+  --sf-accent-fg: #FFFFFF;
+  --sf-accent-soft: rgba(79, 70, 229, 0.12);
+  --sf-streak: #C2410C;
+  --sf-streak-soft: rgba(194, 65, 12, 0.12);
+  --sf-danger: #B91C1C;
+  --sf-danger-soft: rgba(185, 28, 28, 0.1);
+  --sf-success: #047857;
+  --sf-success-soft: rgba(4, 120, 87, 0.11);
+  --sf-shadow: 0 8px 30px -12px rgba(27, 27, 31, 0.12);
+  --sf-backdrop: rgba(18, 18, 20, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --sf-bg: #121214;
+    --sf-card: #222226;
+    --sf-card-hover: #2B2B31;
+    --sf-surface: #1A1A1E;
+    --sf-text: #EDEDF2;
+    --sf-muted: #A1A1AE;
+    --sf-border: rgba(165, 180, 252, 0.16);
+    --sf-accent: #A5B4FC;
+    --sf-accent-fg: #121214;
+    --sf-accent-soft: rgba(165, 180, 252, 0.16);
+    --sf-streak: #FB923C;
+    --sf-streak-soft: rgba(251, 146, 60, 0.16);
+    --sf-danger: #FCA5A5;
+    --sf-danger-soft: rgba(248, 113, 113, 0.16);
+    --sf-success: #6EE7B7;
+    --sf-success-soft: rgba(16, 185, 129, 0.16);
+    --sf-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.55);
+    --sf-backdrop: rgba(0, 0, 0, 0.65);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --sf-bg: #121214;
+  --sf-card: #222226;
+  --sf-card-hover: #2B2B31;
+  --sf-surface: #1A1A1E;
+  --sf-text: #EDEDF2;
+  --sf-muted: #A1A1AE;
+  --sf-border: rgba(165, 180, 252, 0.16);
+  --sf-accent: #A5B4FC;
+  --sf-accent-fg: #121214;
+  --sf-accent-soft: rgba(165, 180, 252, 0.16);
+  --sf-streak: #FB923C;
+  --sf-streak-soft: rgba(251, 146, 60, 0.16);
+  --sf-danger: #FCA5A5;
+  --sf-danger-soft: rgba(248, 113, 113, 0.16);
+  --sf-success: #6EE7B7;
+  --sf-success-soft: rgba(16, 185, 129, 0.16);
+  --sf-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.55);
+  --sf-backdrop: rgba(0, 0, 0, 0.65);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+/* Base document styles */
+html,
+body {
+  background-color: var(--sf-bg);
+  color: var(--sf-text);
+  overflow-x: clip;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--sf-accent);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> modal scroll containment (per Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: transparent;
+  color: var(--sf-text);
+  border: none;
+  padding: 0;
+  max-width: 100vw;
+  max-height: 100dvh;
+}
+
+dialog::backdrop {
+  background-color: var(--sf-backdrop);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Subtle highlight flash when clicking a reminder notification */
+@keyframes sf-highlight {
+  0% {
+    box-shadow: 0 0 0 0 var(--sf-streak);
+  }
+  30% {
+    box-shadow: 0 0 0 4px var(--sf-streak);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.task-highlight {
+  animation: sf-highlight 1.8s ease-out;
+}
+
+/* Accessible visually hidden helper */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Custom accessible checkbox styling */
+.sf-checkbox {
+  accent-color: var(--sf-accent);
+}
+
+/* Subtle scrollbar hiding for pager */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Icon visibility tied to resolved color scheme */
+.theme-icon-sun {
+  display: none;
+}
+.theme-icon-moon {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-sun {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-moon {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
